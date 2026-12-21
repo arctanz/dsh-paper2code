@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "overall_status": "passed",
+  "report_path": "REPORT.md",
+  "report_json_path": "report.json",
+  "checks": {
+    "audit": {
+      "passed": true,
+      "stale": false,
+      "items": 16
+    },
+    "anchors": {
+      "passed": true,
+      "summary": {
+        "files_scanned": 6,
+        "files_with_anchors": 6,
+        "coverage": 1.0,
+        "min_coverage": 0.8,
+        "total_anchors": 81,
+        "by_type": {
+          "section": 73,
+          "eq": 8,
+          "table": 0,
+          "figure": 0,
+          "algorithm": 0,
+          "appendix": 0,
+          "arxiv": 0
+        },
+        "tags": {
+          "UNSPECIFIED": 13,
+          "ASSUMPTION": 2,
+          "PARTIALLY_SPECIFIED": 1
+        },
+        "dangling_count": 0,
+        "validated_against_paper": true
+      }
+    },
+    "run": {
+      "passed": true,
+      "command": "python smoke_test.py",
+      "exit_code": 0,
+      "duration_sec": 1.099
+    },
+    "numeric_checks": {
+      "total": 7,
+      "match": 6,
+      "mismatch": 0,
+      "not_run": 1
+    }
+  },
+  "limitations_count": 4,
+  "next_steps": [
+    "报告已生成且综合状态为通过：向用户汇报产物路径、核验结果与局限。"
+  ]
+}

@@ -1,0 +1,49 @@
+\documentclass{article}
+\title{Mini Tex Paper}
+\author{Test Author}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a miniature optimization method. It is simple and reproducible.
+\end{abstract}
+
+\section{Introduction}
+Optimization is useful. We use a learning rate of 0.01 in all experiments.
+
+\section{Method}\label{sec:method}
+The update is simple, as shown in Equation~\ref{eq:update}:
+\begin{equation}
+x_{t+1} = x_t - \eta g_t \label{eq:update}
+\end{equation}
+An alternative view is
+\begin{align}
+a &= b + c \\
+d &= e + f \nonumber \\
+h &= i + j
+\end{align}
+
+\subsection{Details}
+We use $\beta = 0.9$ and momentum in our implementation.
+
+\begin{table}[h]
+\caption{Hyperparameters.}
+\begin{tabular}{ll}
+lr & 0.01 \\
+beta & 0.9 \\
+\end{tabular}
+\end{table}
+
+\begin{algorithm}[h]
+\caption{Simple update}
+compute gradient $g$;
+update $x \leftarrow x - \eta g$;
+\end{algorithm}
+
+\appendix
+\section{Extra Derivations}
+Details in the appendix.
+
+\subsection{Proof Sketch}
+Proof sketch text.
+
+\end{document}

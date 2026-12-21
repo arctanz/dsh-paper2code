@@ -1,0 +1,240 @@
+{
+  "ok": true,
+  "passed": true,
+  "repo_dir": "repo",
+  "summary": {
+    "files_scanned": 6,
+    "files_with_anchors": 6,
+    "coverage": 1.0,
+    "min_coverage": 0.8,
+    "total_anchors": 81,
+    "by_type": {
+      "section": 73,
+      "eq": 8,
+      "table": 0,
+      "figure": 0,
+      "algorithm": 0,
+      "appendix": 0,
+      "arxiv": 0
+    },
+    "tags": {
+      "UNSPECIFIED": 13,
+      "ASSUMPTION": 2,
+      "PARTIALLY_SPECIFIED": 1
+    },
+    "dangling_count": 0,
+    "validated_against_paper": true
+  },
+  "unanchored_files": [],
+  "dangling_anchors": [],
+  "files": [
+    {
+      "path": "configs/base.yaml",
+      "kind": "code",
+      "lines": 34,
+      "chars": 1886,
+      "anchors": {
+        "section": 17,
+        "eq": 0,
+        "table": 0,
+        "figure": 0,
+        "algorithm": 0,
+        "appendix": 0,
+        "arxiv": 0
+      },
+      "total": 17,
+      "refs": [
+        "3.3",
+        "3.2.2",
+        "3.2.2",
+        "3.2.2",
+        "3.3",
+        "3.1",
+        "5.4",
+        "3.3",
+        "3.5",
+        "3.4",
+        "5.3",
+        "5.3",
+        "5.3",
+        "5.3",
+        "5.2",
+        "5.1",
+        "5.4"
+      ],
+      "tags": {
+        "UNSPECIFIED": 8
+      },
+      "has_anchor": true
+    },
+    {
+      "path": "smoke_test.py",
+      "kind": "code",
+      "lines": 96,
+      "chars": 3997,
+      "anchors": {
+        "section": 13,
+        "eq": 4,
+        "table": 0,
+        "figure": 0,
+        "algorithm": 0,
+        "appendix": 0,
+        "arxiv": 0
+      },
+      "total": 17,
+      "refs": [
+        "3.2.1",
+        "3.2.2",
+        "3.3",
+        "3.5",
+        "5.4",
+        "3.2.2",
+        "3.2.2",
+        "3.2.1",
+        "3.2.2",
+        "3.3",
+        "3.5",
+        "3.1",
+        "5.4"
+      ],
+      "tags": {
+        "UNSPECIFIED": 1
+      },
+      "has_anchor": true
+    },
+    {
+      "path": "src/__init__.py",
+      "kind": "code",
+      "lines": 5,
+      "chars": 85,
+      "anchors": {
+        "section": 1,
+        "eq": 0,
+        "table": 0,
+        "figure": 0,
+        "algorithm": 0,
+        "appendix": 0,
+        "arxiv": 0
+      },
+      "total": 1,
+      "refs": [
+        "3"
+      ],
+      "tags": {},
+      "has_anchor": true
+    },
+    {
+      "path": "src/data.py",
+      "kind": "code",
+      "lines": 53,
+      "chars": 1642,
+      "anchors": {
+        "section": 8,
+        "eq": 0,
+        "table": 0,
+        "figure": 0,
+        "algorithm": 0,
+        "appendix": 0,
+        "arxiv": 0
+      },
+      "total": 8,
+      "refs": [
+        "5.1",
+        "5.1",
+        "5.1",
+        "5.1",
+        "5.1",
+        "5.1",
+        "5.1",
+        "5.1"
+      ],
+      "tags": {
+        "UNSPECIFIED": 1
+      },
+      "has_anchor": true
+    },
+    {
+      "path": "src/loss.py",
+      "kind": "code",
+      "lines": 36,
+      "chars": 1174,
+      "anchors": {
+        "section": 5,
+        "eq": 0,
+        "table": 0,
+        "figure": 0,
+        "algorithm": 0,
+        "appendix": 0,
+        "arxiv": 0
+      },
+      "total": 5,
+      "refs": [
+        "5.4",
+        "5.4",
+        "3.4",
+        "5.4",
+        "5.4"
+      ],
+      "tags": {
+        "ASSUMPTION": 1
+      },
+      "has_anchor": true
+    },
+    {
+      "path": "src/model.py",
+      "kind": "code",
+      "lines": 177,
+      "chars": 7148,
+      "anchors": {
+        "section": 29,
+        "eq": 4,
+        "table": 0,
+        "figure": 0,
+        "algorithm": 0,
+        "appendix": 0,
+        "arxiv": 0
+      },
+      "total": 33,
+      "refs": [
+        "3.2.1",
+        "3.2.2",
+        "3.3",
+        "3.5",
+        "3.1",
+        "3.2.1",
+        "3.2.1",
+        "3.2.1",
+        "3.2.1",
+        "3.2.2",
+        "3.2.2",
+        "3.2.2",
+        "3.2.2",
+        "3.2.2",
+        "3.2.2",
+        "3.3",
+        "3.3",
+        "3.5",
+        "3.5",
+        "3.1",
+        "3.1",
+        "3.1",
+        "5.4",
+        "3.2.2",
+        "5.4",
+        "3.1",
+        "3.1",
+        "3.1",
+        "3.1"
+      ],
+      "tags": {
+        "ASSUMPTION": 1,
+        "UNSPECIFIED": 3,
+        "PARTIALLY_SPECIFIED": 1
+      },
+      "has_anchor": true
+    }
+  ],
+  "next_steps": [
+    "引用锚定检查通过。继续调用 paper2code_verify 运行 repo/ 下的最小可运行入口。"
+  ]
+}

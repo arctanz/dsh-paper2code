@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Paper2Code",
+    "description": "Turns an arXiv paper or a local PDF/TeX/Markdown into a citation-anchored, runnable minimal implementation and a Chinese reproduction report. Ask the agent to “paper2code” a paper; the plugin adds fetch, audit-check, anchor-check, verification, and reporting tools. It downloads paper text from arXiv and runs model-generated code locally with a timeout under your user permissions."
+  }
+}

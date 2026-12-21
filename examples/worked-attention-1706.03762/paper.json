@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "slug": "attention_is_all_you_need",
+  "source_type": "arxiv",
+  "arxiv_id": "1706.03762",
+  "abs_url": "https://arxiv.org/abs/1706.03762",
+  "pdf_url": "https://arxiv.org/pdf/1706.03762",
+  "title": "Attention Is All You Need",
+  "authors": [
+    "Ashish Vaswani",
+    "Noam Shazeer",
+    "Niki Parmar",
+    "Jakob Uszkoreit",
+    "Llion Jones",
+    "Aidan N. Gomez",
+    "Lukasz Kaiser",
+    "Illia Polosukhin"
+  ],
+  "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+  "published": "2017-06-12T17:57:34Z",
+  "updated": "2023-08-02T00:41:18Z",
+  "categories": [
+    "cs.CL",
+    "cs.LG"
+  ],
+  "primary_category": "cs.CL",
+  "comment": "15 pages, 5 figures",
+  "journal_ref": "",
+  "doi": "",
+  "metadata_ok": true,
+  "metadata_error": "",
+  "extraction": {
+    "method": "arxiv-html",
+    "label": "arXiv 官方 HTML",
+    "body_chars": 41031,
+    "paper_md_chars": 41318,
+    "attempts": [
+      {
+        "method": "arxiv-html",
+        "ok": true,
+        "reason": "ok",
+        "chars": 41031
+      }
+    ]
+  },
+  "structure": {
+    "sections": [
+      {
+        "id": "abstract",
+        "title": "Abstract",
+        "heading": "Abstract",
+        "level": 2,
+        "kind": "abstract",
+        "char_start": 2244,
+        "char_end": 3409,
+        "chars": 1150,
+        "preview": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an…"
+      },
+      {
+        "id": "1",
+        "title": "Introduction",
+        "heading": "1 Introduction",
+        "level": 2,
+        "kind": "body",
+        "char_start": 3409,
+        "char_end": 5348,
+        "chars": 1918,
+        "preview": "Recurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks in particular, have been firmly established as state of the art approaches in sequence modeling and transduction problems su…"
+      },
+      {
+        "id": "2",
+        "title": "Background",
+        "heading": "2 Background",
+        "level": 2,
+        "kind": "body",
+        "char_start": 5348,
+        "char_end": 7183,
+        "chars": 1816,
+        "preview": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU [16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks as basic building block, computing hidd…"
+      },
+      {
+        "id": "3",
+        "title": "Model Architecture",
+        "heading": "3 Model Architecture",
+        "level": 2,
+        "kind": "body",
+        "char_start": 7183,
+        "char_end": 7992,
+        "chars": 782,
+        "preview": "Figure 1: The Transformer - model architecture. Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35]. Here, the encoder maps an input sequence of symbol representations $(x_{…"
+      },
+      {
+        "id": "3.1",
+        "title": "Encoder and Decoder Stacks",
+        "heading": "3.1 Encoder and Decoder Stacks",
+        "level": 3,
+        "kind": "body",
+        "char_start": 7992,
+        "char_end": 9399,
+        "chars": 1369,
+        "preview": "**Encoder:** The encoder is composed of a stack of $N=6$ identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-wise fully connected fee…"
+      },
+      {
+        "id": "3.2",
+        "title": "Attention",
+        "heading": "3.2 Attention",
+        "level": 3,
+        "kind": "body",
+        "char_start": 9399,
+        "char_end": 9756,
+        "chars": 336,
+        "preview": "An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors. The output is computed as a weighted sum of the values, whe…"
+      },
+      {
+        "id": "3.2.1",
+        "title": "Scaled Dot-Product Attention",
+        "heading": "3.2.1 Scaled Dot-Product Attention",
+        "level": 4,
+        "kind": "body",
+        "char_start": 9756,
+        "char_end": 11698,
+        "chars": 1899,
+        "preview": "We call our particular attention \"Scaled Dot-Product Attention\" (Figure 2). The input consists of queries and keys of dimension $d_{k}$, and values of dimension $d_{v}$. We compute the dot products of the query with all…"
+      },
+      {
+        "id": "3.2.2",
+        "title": "Multi-Head Attention",
+        "heading": "3.2.2 Multi-Head Attention",
+        "level": 4,
+        "kind": "body",
+        "char_start": 11698,
+        "char_end": 13459,
+        "chars": 1726,
+        "preview": "Scaled Dot-Product Attention Multi-Head Attention Figure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel. Instead of performing a single atte…"
+      },
+      {
+        "id": "3.2.3",
+        "title": "Applications of Attention in our Model",
+        "heading": "3.2.3 Applications of Attention in our Model",
+        "level": 4,
+        "kind": "body",
+        "char_start": 13459,
+        "char_end": 14700,
+        "chars": 1188,
+        "preview": "The Transformer uses multi-head attention in three different ways: - • In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the…"
+      },
+      {
+        "id": "3.3",
+        "title": "Position-wise Feed-Forward Networks",
+        "heading": "3.3 Position-wise Feed-Forward Networks",
+        "level": 3,
+        "kind": "body",
+        "char_start": 14700,
+        "char_end": 15396,
+        "chars": 649,
+        "preview": "In addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully connected feed-forward network, which is applied to each position separately and identically. This consists of two line…"
+      },
+      {
+        "id": "3.4",
+        "title": "Embeddings and Softmax",
+        "heading": "3.4 Embeddings and Softmax",
+        "level": 3,
+        "kind": "body",
+        "char_start": 15396,
+        "char_end": 15956,
+        "chars": 526,
+        "preview": "Similarly to other sequence transduction models, we use learned embeddings to convert the input tokens and output tokens to vectors of dimension $d_{\\text{model}}$. We also use the usual learned linear transformation an…"
+      },
+      {
+        "id": "3.5",
+        "title": "Positional Encoding",
+        "heading": "3.5 Positional Encoding",
+        "level": 3,
+        "kind": "body",
+        "char_start": 15956,
+        "char_end": 17481,
+        "chars": 1494,
+        "preview": "Since our model contains no recurrence and no convolution, in order for the model to make use of the order of the sequence, we must inject some information about the relative or absolute position of the tokens in the se…"
+      },
+      {
+        "id": "4",
+        "title": "Why Self-Attention",
+        "heading": "4 Why Self-Attention",
+        "level": 2,
+        "kind": "body",
+        "char_start": 17481,
+        "char_end": 21422,
+        "chars": 3914,
+        "preview": "In this section we compare various aspects of self-attention layers to the recurrent and convolutional layers commonly used for mapping one variable-length sequence of symbol representations $(x_{1},...,x_{n})$ to anoth…"
+      },
+      {
+        "id": "5",
+        "title": "Training",
+        "heading": "5 Training",
+        "level": 2,
+        "kind": "body",
+        "char_start": 21422,
+        "char_end": 21497,
+        "chars": 58,
+        "preview": "This section describes the training regime for our models."
+      },
+      {
+        "id": "5.1",
+        "title": "Training Data and Batching",
+        "heading": "5.1 Training Data and Batching",
+        "level": 3,
+        "kind": "body",
+        "char_start": 21497,
+        "char_end": 22125,
+        "chars": 590,
+        "preview": "We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-target vocabulary of about 37000…"
+      },
+      {
+        "id": "5.2",
+        "title": "Hardware and Schedule",
+        "heading": "5.2 Hardware and Schedule",
+        "level": 3,
+        "kind": "body",
+        "char_start": 22125,
+        "char_end": 22556,
+        "chars": 398,
+        "preview": "We trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using the hyperparameters described throughout the paper, each training step took about 0.4 seconds. We trained the base models for a tot…"
+      },
+      {
+        "id": "5.3",
+        "title": "Optimizer",
+        "heading": "5.3 Optimizer",
+        "level": 3,
+        "kind": "body",
+        "char_start": 22556,
+        "char_end": 23087,
+        "chars": 510,
+        "preview": "We used the Adam optimizer [20] with $\\beta_{1}=0.9$, $\\beta_{2}=0.98$ and $\\epsilon=10^{-9}$. We varied the learning rate over the course of training, according to the formula: $$lrate=d_{\\text{model}}^{-0.5}\\cdot\\min(…"
+      },
+      {
+        "id": "5.4",
+        "title": "Regularization",
+        "heading": "5.4 Regularization",
+        "level": 3,
+        "kind": "body",
+        "char_start": 23087,
+        "char_end": 23689,
+        "chars": 576,
+        "preview": "We employ three types of regularization during training: **Residual Dropout** We apply dropout [33] to the output of each sub-layer, before it is added to the sub-layer input and normalized. In addition, we apply dropou…"
+      },
+      {
+        "id": "6",
+        "title": "Results",
+        "heading": "6 Results",
+        "level": 2,
+        "kind": "body",
+        "char_start": 23689,
+        "char_end": 23703,
+        "chars": 0,
+        "preview": ""
+      },
+      {
+        "id": "6.1",
+        "title": "Machine Translation",
+        "heading": "6.1 Machine Translation",
+        "level": 3,
+        "kind": "body",
+        "char_start": 23703,
+        "char_end": 26543,
+        "chars": 2809,
+        "preview": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost. | Model | BLEU | | Trainin…"
+      },
+      {
+        "id": "6.2",
+        "title": "Model Variations",
+        "heading": "6.2 Model Variations",
+        "level": 3,
+        "kind": "body",
+        "char_start": 26543,
+        "char_end": 29310,
+        "chars": 2739,
+        "preview": "Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base model. All metrics are on the English-to-German translation development set, newstest2013. Listed perplexities are…"
+      },
+      {
+        "id": "6.3",
+        "title": "English Constituency Parsing",
+        "heading": "6.3 English Constituency Parsing",
+        "level": 3,
+        "kind": "body",
+        "char_start": 29310,
+        "char_end": 31891,
+        "chars": 2541,
+        "preview": "Table 4: The Transformer generalizes well to English constituency parsing (Results are on Section 23 of WSJ) | Parser | Training | WSJ 23 F1 | |---|---|---| | Vinyals & Kaiser el al. (2014) [37] | WSJ only, discriminati…"
+      },
+      {
+        "id": "7",
+        "title": "Conclusion",
+        "heading": "7 Conclusion",
+        "level": 2,
+        "kind": "body",
+        "char_start": 31891,
+        "char_end": 33134,
+        "chars": 1224,
+        "preview": "In this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-at…"
+      },
+      {
+        "id": "references",
+        "title": "References",
+        "heading": "References",
+        "level": 2,
+        "kind": "references",
+        "char_start": 33134,
+        "char_end": 40374,
+        "chars": 7223,
+        "preview": "- [1] Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton. Layer normalization. arXiv preprint arXiv:1607.06450, 2016. - [2] Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio. Neural machine translation by jointly le…"
+      },
+      {
+        "id": "attention_visualizations",
+        "title": "Attention Visualizations",
+        "heading": "Attention Visualizations",
+        "level": 2,
+        "kind": "body",
+        "char_start": 40374,
+        "char_end": 41318,
+        "chars": 914,
+        "preview": "Figure 3: An example of the attention mechanism following long-distance dependencies in the encoder self-attention in layer 5 of 6. Many of the attention heads attend to a distant dependency of the verb ‘making’, comple…"
+      }
+    ],
+    "equations": [
+      {
+        "number": "1",
+        "latex": "\\mathrm{Attention}(Q,K,V)=\\mathrm{softmax}(\\frac{QK^{T}}{\\sqrt{d_{k}}})V",
+        "section": "3.2.1",
+        "kind": "display"
+      },
+      {
+        "number": "2",
+        "latex": "\\mathrm{FFN}(x)=\\max(0,xW_{1}+b_{1})W_{2}+b_{2}",
+        "section": "3.3",
+        "kind": "display"
+      },
+      {
+        "number": "3",
+        "latex": "lrate=d_{\\text{model}}^{-0.5}\\cdot\\min({step\\_num}^{-0.5},{step\\_num}\\cdot{warmup\\_steps}^{-1.5})",
+        "section": "5.3",
+        "kind": "display"
+      }
+    ],
+    "unnumbered_equations": 4,
+    "tables": [
+      {
+        "label": "Table @L76",
+        "caption": "(无标题管道表)",
+        "section": "abstract",
+        "has_body": true
+      },
+      {
+        "label": "Table 1",
+        "caption": "Maximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types. $n$ is the sequence length, $d$ is the representation dimension, $k$ is the kernel size of convolutions and $r$ the size of the neighborhood in restricted self-attention.",
+        "section": "4",
+        "has_body": true
+      },
+      {
+        "label": "Table 2",
+        "caption": "The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.",
+        "section": "6.1",
+        "has_body": true
+      },
+      {
+        "label": "Table 3",
+        "caption": "Variations on the Transformer architecture. Unlisted values are identical to those of the base model. All metrics are on the English-to-German translation development set, newstest2013. Listed perplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to per-word",
+        "section": "6.2",
+        "has_body": true
+      },
+      {
+        "label": "Table 4",
+        "caption": "The Transformer generalizes well to English constituency parsing (Results are on Section 23 of WSJ)",
+        "section": "6.3",
+        "has_body": true
+      }
+    ],
+    "figures": [
+      {
+        "label": "Figure 1",
+        "caption": "The Transformer - model architecture.",
+        "section": "3"
+      },
+      {
+        "label": "Figure 2",
+        "caption": "(left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel.",
+        "section": "3.2.2"
+      },
+      {
+        "label": "Figure 3",
+        "caption": "An example of the attention mechanism following long-distance dependencies in the encoder self-attention in layer 5 of 6. Many of the attention heads attend to a distant dependency of the verb ‘making’, completing the phrase ‘making…more difficult’. Attentions here shown only for the word ‘making’.",
+        "section": "attention_visualizations"
+      },
+      {
+        "label": "Figure 4",
+        "caption": "Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top: Full attentions for head 5. Bottom: Isolated attentions from just the word ‘its’ for attention heads 5 and 6. Note that the attentions are very sharp for this word.",
+        "section": "attention_visualizations"
+      },
+      {
+        "label": "Figure 5",
+        "caption": "Many of the attention heads exhibit behaviour that seems related to the structure of the sentence. We give two such examples above, from two different heads from the encoder self-attention at layer 5 of 6. The heads clearly learned to perform different tasks.",
+        "section": "attention_visualizations"
+      }
+    ],
+    "algorithms": []
+  },
+  "official_code": [
+    {
+      "url": "https://github.com/tensorflow/tensor2tensor",
+      "source": "paper_text",
+      "context": "another research goals of ours. The code we used to train and evaluate our models is available at https://github.com/tensorflow/tensor2tensor. **Acknowledgements** We are grateful to Nal Kalchbrenner…"
+    }
+  ],
+  "workdir": "."
+}

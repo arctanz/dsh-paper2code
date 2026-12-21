@@ -1,0 +1,49 @@
+{
+  "name": "dsh-paper2code",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness (dsh) 插件：输入 arXiv 论文，输出带引用锚定的可运行实现代码与中文复现报告（引文核验 / 锚定审计 / 带超时的本地运行验证 / 数值核对）。",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./index": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "python",
+    "skills",
+    "examples",
+    "docs",
+    "cordis.patch.yml",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "locale",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "python -m unittest discover -s tests -p \"test_*.py\" -v && node tests/test_plugin.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "paper2code",
+    "arxiv",
+    "reproduction",
+    "citation-anchoring"
+  ],
+  "license": "MIT"
+}

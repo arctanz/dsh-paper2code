@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "passed": true,
+  "command": "python smoke_test.py",
+  "setup_command": "",
+  "cwd": "repo",
+  "exit_code": 0,
+  "timed_out": false,
+  "skipped": false,
+  "duration_sec": 1.099,
+  "timeout_sec": 120,
+  "output_tail": "attention out shape: (2, 5, 8)  (batch, seq_q, d_v)\nattention weights shape: (2, 5, 5)  max |row_sum - 1| = 2.220e-16\nmulti-head out shape: (2, 5, 16)  head weights: (2, 2, 5, 5)\nffn out shape: (2, 5, 16)  finite: True\nPE(0,0) = 0.0  PE(0,1) = 1.0  PE shape: (5, 16)\nencoder layer out shape: (2, 5, 16)\npaper head dim check: 512 / 8 = 64  (expected 64)\nlabel smoothing loss (eps_ls=0.1): 1.616987\nsmoke_test OK\n",
+  "hints": [],
+  "log_file": "examples\\worked-attention-1706.03762\\logs\\verify.log",
+  "setup": null,
+  "executed_at": "2026-12-20T12:43:15+00:00"
+}

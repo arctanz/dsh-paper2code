@@ -1,0 +1,9 @@
+attention out shape: (2, 5, 8)  (batch, seq_q, d_v)
+attention weights shape: (2, 5, 5)  max |row_sum - 1| = 2.220e-16
+multi-head out shape: (2, 5, 16)  head weights: (2, 2, 5, 5)
+ffn out shape: (2, 5, 16)  finite: True
+PE(0,0) = 0.0  PE(0,1) = 1.0  PE shape: (5, 16)
+encoder layer out shape: (2, 5, 16)
+paper head dim check: 512 / 8 = 64  (expected 64)
+label smoothing loss (eps_ls=0.1): 1.616987
+smoke_test OK

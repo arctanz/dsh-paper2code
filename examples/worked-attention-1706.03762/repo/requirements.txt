@@ -1,0 +1,2 @@
+# 最小可运行验证（smoke_test.py）只依赖 numpy
+numpy>=1.24.0

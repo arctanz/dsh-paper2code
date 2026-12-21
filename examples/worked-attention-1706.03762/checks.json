@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "name": "Scaled Dot-Product Attention 输出形状",
+      "paper_value": "(batch, seq_q, d_v)",
+      "paper_source": "§3.2.1, Eq. 1",
+      "observed_value": "(2, 5, 8)",
+      "status": "match",
+      "note": "玩具维度 batch=2, seq_q=5, d_v=8"
+    },
+    {
+      "name": "注意力权重按行归一化（softmax）",
+      "paper_value": "权重为 softmax 输出，每行和为 1",
+      "paper_source": "§3.2.1, Eq. 1",
+      "observed_value": "max |row_sum - 1| = 2.220e-16",
+      "status": "match",
+      "note": "数值稳定实现在玩具输入上严格归一"
+    },
+    {
+      "name": "每头维度 d_k = d_v = d_model / h",
+      "paper_value": "64（d_model=512, h=8）",
+      "paper_source": "§3.2.2",
+      "observed_value": "512 // 8 = 64；玩具维度 16 / 2 = 8",
+      "status": "match",
+      "note": "smoke_test.py 断言 512 // 8 == 64"
+    },
+    {
+      "name": "Sinusoidal 位置编码在 pos=0 的取值",
+      "paper_value": "PE(0,0)=sin(0)=0，PE(0,1)=cos(0)=1",
+      "paper_source": "§3.5",
+      "observed_value": "PE(0,0)=0.0，PE(0,1)=1.0",
+      "status": "match",
+      "note": "偶数维 sin、奇数维 cos 与论文公式一致"
+    },
+    {
+      "name": "多头注意力输出形状",
+      "paper_value": "(batch, seq, d_model)",
+      "paper_source": "§3.2.2",
+      "observed_value": "(2, 5, 16)",
+      "status": "match",
+      "note": "Concat(head_1..head_h) W^O 后恢复 d_model"
+    },
+    {
+      "name": "标签平滑损失（ε_ls = 0.1）",
+      "paper_value": "训练损失使用 eps_ls = 0.1 的标签平滑",
+      "paper_source": "§5.4",
+      "observed_value": "loss = 1.616987（玩具 logits，7 类，batch=2）",
+      "status": "match",
+      "note": "验证损失函数可运行且为有限正值；非论文数值对比"
+    },
+    {
+      "name": "WMT 2014 En-De BLEU 28.4（论文主结果）",
+      "paper_value": "28.4 BLEU",
+      "paper_source": "Abstract / §6.1, Table 2",
+      "observed_value": "未运行（不包含数据集下载、完整训练与 BLEU 评测）",
+      "status": "not_run",
+      "note": "最小可运行验证不覆盖完整实验指标"
+    }
+  ]
+}

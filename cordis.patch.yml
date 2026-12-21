@@ -1,0 +1,12 @@
+# dsh-paper2code bundle patch.
+#
+# 将 paper2code 插件挂载到 profile 的 layer 栈。插件加载时：
+#   1. 向 ctx.skills 注册模型可调用的 `paper2code` 技能（含 references/ 资源目录）
+#   2. 向 ctx.tools 注册 5 个工具：
+#        paper2code_fetch / paper2code_audit_check / paper2code_anchor_check /
+#        paper2code_verify / paper2code_report
+#
+# 依赖 `tools` 与 `skills` 两个服务（dsh-base 在标准 profile 中均已挂载）。
+- insert:
+    - id: paper2code
+      name: 'dsh-paper2code'

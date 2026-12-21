@@ -1,0 +1,33 @@
+# Attention Is All You Need 配置
+# 论文：https://arxiv.org/abs/1706.03762
+# 所有参数注明出处；论文未说明的标 [UNSPECIFIED]
+
+model:
+  d_model: 512                # §3.3 — "the dimensionality of input and output is d_model = 512"
+  n_heads: 8                  # §3.2.2 — "we employ h=8 parallel attention layers, or heads"
+  d_k: 64                     # §3.2.2 — "d_k = d_v = d_model / h = 64"
+  d_v: 64                     # §3.2.2
+  d_ff: 2048                  # §3.3 — "the inner-layer has dimensionality d_ff = 2048"
+  n_layers: 6                 # §3.1 — encoder 与 decoder 均为 N=6 层
+  dropout: 0.1                # §5.4 — "we use a rate of P_drop = 0.1"
+  activation: "relu"          # §3.3 — "a ReLU activation in between"
+  positional_encoding: "sinusoidal"  # §3.5 — sine and cosine functions
+  tie_embeddings: true        # §3.4 — "we share the same weight matrix between the two embedding layers and the pre-softmax linear transformation"
+  norm_eps: 1.0e-6            # [UNSPECIFIED] — LayerNorm epsilon 未说明；备选 1e-5 / 1e-8
+
+training:
+  optimizer: "adam"           # §5.3 — "We used the Adam optimizer"
+  betas: [0.9, 0.98]          # §5.3 — beta1 = 0.9, beta2 = 0.98
+  eps: 1.0e-9                 # §5.3 — epsilon = 10^-9
+  warmup_steps: 4000          # §5.3 — "warmup_steps = 4000"
+  base_steps: 100000          # §5.2 — "We trained the base models for a total of 100,000 steps"
+  batch_tokens: 25000         # §5.1 — "approximately 25000 source tokens and 25000 target tokens"
+  label_smoothing: 0.1        # §5.4 — "label smoothing of value eps_ls = 0.1"
+
+# 最小可运行验证（smoke_test.py）使用的玩具维度（[UNSPECIFIED] 非论文数值）
+toy:
+  batch: 2                    # [UNSPECIFIED] 玩具 batch
+  seq_len: 5                  # [UNSPECIFIED] 玩具序列长度
+  d_model: 16                 # [UNSPECIFIED] 玩具隐藏维度（需可被 n_heads 整除）
+  n_heads: 2                  # [UNSPECIFIED] 玩具头数
+  d_ff: 32                    # [UNSPECIFIED] 玩具前馈维度
